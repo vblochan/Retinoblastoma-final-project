@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Retinoblastoma Detection in Children Using AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.container{
+    width:420px;
+}
+
+.form-box{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+    color:#fff;
+    animation:slideUp 1.2s ease;
+}
+
+.project-title{
+    text-align:center;
+    font-size:14px;
+    letter-spacing:1px;
+    opacity:0.85;
+    margin-bottom:10px;
+}
+
+h2{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:30px;
+}
+
+.input-group{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.5);
+    border-radius:12px;
+    outline:none;
+    color:#fff;
+    font-size:15px;
+}
+
+.input-group label{
+    position:absolute;
+    top:50%;
+    left:14px;
+    transform:translateY(-50%);
+    color:#ddd;
+    pointer-events:none;
+    transition:0.3s;
+    background:transparent;
+}
+
+.input-group input:focus~label,
+.input-group input:valid~label{
+    top:-8px;
+    background:#203a43;
+    padding:0 6px;
+    font-size:12px;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    color:#fff;
+    cursor:pointer;
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+.toggle-text{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+}
+
+.toggle-text a{
+    color:#00c6ff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.email-field{
+    display:none;
+}
+
+.footer-text{
+    margin-top:25px;
+    text-align:center;
+    font-size:12px;
+    opacity:0.7;
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(50px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="form-box">
+
+        <div class="project-title">
+            Retinoblastoma Detection in Children Using AI
+        </div>
+
+        <h2 id="formTitle">Login</h2>
+
+        <form id="authForm">
+            <div class="input-group">
+                <input type="text" id="username" required>
+                <label>Username</label>
+            </div>
+
+            <div class="input-group email-field">
+                <input type="email" id="email">
+                <label>Email</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" required>
+                <label>Password</label>
+            </div>
+
+            <button class="btn" type="submit">Continue</button>
+        </form>
+
+        <div class="toggle-text">
+            <span id="toggleMsg">Don't have an account?</span>
+            <a href="#" onclick="toggleForm()"> Sign Up</a>
+        </div>
+
+        <div class="footer-text">
+            MCA Final Year Project | AI Medical Diagnosis System
+        </div>
+
+    </div>
+</div>
+
+<script>
+let isSignup=false;
+
+function toggleForm(){
+    isSignup=!isSignup;
+
+    document.getElementById("formTitle").innerText=
+        isSignup?"Sign Up":"Login";
+
+    document.querySelector(".email-field").style.display=
+        isSignup?"block":"none";
+
+    document.getElementById("toggleMsg").innerText=
+        isSignup?"Already have an account?":"Don't have an account?";
+}
+
+document.getElementById("authForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let username=document.getElementById("username").value;
+    let password=document.getElementById("password").value;
+
+    if(username.length<3 || password.length<5){
+        alert("Please enter valid details");
+        return;
+    }
+
+    alert(isSignup?"Signup Successful!":"Login Successful!");
+});
+</script>
+
+</body>
+</html>
